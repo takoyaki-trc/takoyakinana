@@ -484,19 +484,10 @@
     function daysInMonth(y,m){ return new Date(y, m, 0).getDate(); }
     function firstDow(y,m){ return new Date(y, m-1, 1).getDay(); }
 
-    // 基本休み：水曜 + 第2/第3木曜
+    // 基本休み：毎週水曜・木曜
     function isBaseOff(y,m,d){
-      const dt = new Date(y, m-1, d);
-      const dow = dt.getDay();
-      if(dow === 3) return true; // 水
-      if(dow === 4){ // 木：第2/第3
-        let count = 0;
-        for(let i=1;i<=d;i++){
-          if(new Date(y, m-1, i).getDay() === 4) count++;
-        }
-        return (count === 2 || count === 3);
-      }
-      return false;
+      const dow = new Date(y, m-1, d).getDay();
+      return dow === 3 || dow === 4;
     }
 
     // 自動：7/17/27 はスタンプ2倍

@@ -400,7 +400,7 @@
 <main class="wrap">
   <div class="title">菜々カレンダー管理</div>
   <div class="sub">
-    ✅ 基本は <b>毎週水曜</b>＋<b>第2・第3木曜</b> が休み（自動）<br>
+    ✅ 基本は <b>毎週水曜・木曜</b> が休み（自動）<br>
     ✅ 例外で上書き：<b>休み</b>／<b>営業</b>（基本休み解除）<br>
     ✅ メモ：表示ページに短文表示（改行OK）
   </div>
@@ -528,18 +528,9 @@
   }
 
   function isBaseOff(y,m,d){
-    const dt = new Date(y, m-1, d);
-    const dow = dt.getDay();
-    if(dow === 3) return true;
-    if(dow === 4){
-      let count = 0;
-      for(let i=1;i<=d;i++){
-        if(new Date(y, m-1, i).getDay() === 4) count++;
-      }
-      return (count===2 || count===3);
+      const dow = new Date(y, m-1, d).getDay();
+      return dow === 3 || dow === 4;
     }
-    return false;
-  }
 
   function calcOpenState(y,m,d){
     const mo = monthObj(y,m);
