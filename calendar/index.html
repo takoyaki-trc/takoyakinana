@@ -444,15 +444,70 @@
         break-inside:avoid !important;
       }
     }
+
+    /* ===== 新デザイン：画像→年月タイトル→営業日カレンダー ===== */
+    body{
+      background:#e9dfc4;
+      font-family:"Noto Serif JP", "Yu Mincho", serif;
+    }
+    .wrap{max-width:720px;padding:18px 14px 28px;}
+    .sheet{background:#fbf7ec;border:2px solid #4c463b;border-radius:0;box-shadow:0 5px 16px rgba(0,0,0,.18);}
+    .promo{order:0;padding:0;background:#111;}
+    .promo img{width:100%;height:210px;max-width:none;object-fit:cover;object-position:center;}
+    .band{display:block;padding:20px 12px 16px;background:#fbf7ec;color:#222;text-align:center;border-bottom:1px solid #c8bda6;}
+    .band-month{font-family:Georgia,"Times New Roman",serif;font-size:35px;color:#222;text-shadow:none;letter-spacing:.05em;}
+    .band-title{margin-top:8px;font-size:20px;color:#9e3d35;letter-spacing:.08em;}
+    .dow{border-top:2px solid #4c463b;border-bottom:1px solid #4c463b;background:#f2ecdd;}
+    .dow>div{padding:8px 0;font-size:15px;border-right:1px solid #8b8170;}
+    .grid{grid-auto-rows:82px;background:#fbf7ec;border-bottom:2px solid #4c463b;}
+    .cell{background:#fbf7ec;border-right:1px solid #8b8170;border-bottom:1px solid #8b8170;padding:6px;}
+    .cell.isOff{background:#f6d9d4;}
+    .day{left:8px;top:8px;font-family:Georgia,"Times New Roman",serif;font-size:26px;color:#222;text-shadow:none;}
+    .cell.sun .day{color:#ad3b35}.cell.sat .day{color:#315b8d}
+    .offMark{right:8px;bottom:8px;font-size:18px;color:#ad3b35;}
+    .openMark{position:absolute;left:8px;bottom:8px;font-size:13px;color:#766d60;font-weight:800;}
+    .stampBadge{right:5px;bottom:5px;transform:rotate(-5deg);}
+    .contactInfo{background:#fbf7ec;border-top:2px solid #4c463b;border-bottom:2px solid #4c463b;padding:18px 10px 20px;color:#2b2823;}
+    .contactInfo .hours{font-size:22px;letter-spacing:.03em;}
+    .contactInfo .detail{font-size:14px;color:#5d554b;}
+    .contactInfo .phone{font-size:19px;color:#9e3d35;margin-top:8px;}
+    .contactInfo .phone a{color:#9e3d35;}
+    .footerNote{background:#2d2a25;color:#fff3da;text-align:center;padding:14px 10px;font-size:12px;line-height:1.8;}
+    .bars{margin-top:12px;}
+    @media(max-width:520px){
+      .wrap{padding:10px 8px 22px;}
+      .promo img{height:210px;}
+      .band{padding:16px 8px 13px;}
+      .band-month{font-size:31px;}
+      .band-title{font-size:17px;}
+      .grid{grid-auto-rows:78px;}
+      .day{font-size:23px;}
+      .openMark{left:6px;bottom:6px;font-size:11px;}
+      .offMark{right:6px;bottom:6px;font-size:16px;}
+      .contactInfo .hours{font-size:20px;}
+    }
+    @media print{
+      .promo{padding:0 !important;}
+      .promo img{height:55mm !important;max-height:55mm !important;object-fit:cover !important;}
+      .band{padding:4mm 3mm !important;}
+      .band-month{font-size:8mm !important;}
+      .band-title{font-size:4.8mm !important;}
+      .grid{grid-auto-rows:20mm !important;}
+      .footerNote{font-size:3mm !important;padding:2.5mm !important;}
+    }
   </style>
 </head>
 
 <body>
   <main class="wrap">
     <section class="sheet" aria-label="営業日カレンダー">
+      <div class="promo">
+        <img id="promoImage" src="https://ul.h3z.jp/AMdusfdD.jpg" alt="期間限定メニュー" loading="eager" decoding="async">
+      </div>
+
       <div class="band">
-        <div class="band-month" id="bandMonth">3月</div>
-        <div class="band-title">菜々カレンダー</div>
+        <div class="band-month" id="bandMonth">2026年12月</div>
+        <div class="band-title">たこ焼き菜々 営業日カレンダー</div>
       </div>
 
       <div class="dow">
@@ -466,10 +521,7 @@
         <div class="detail">ラストオーダー <b id="contactLastOrder">19:00</b> ／ 水・木曜定休</div>
         <div class="phone">電話予約は <a id="contactPhone" href="tel:07040777732">070-4077-7732</a></div>
       </div>
-
-      <div class="promo">
-        <img id="promoImage" src="https://ul.h3z.jp/AMdusfdD.jpg" alt="菜々カレンダー下部画像" loading="eager" decoding="async">
-      </div>
+      <div class="footerNote">※営業予定は変更になる場合があります。<br>最新情報はXをご確認ください。</div>
     </section>
 
     <div class="bars">
@@ -608,7 +660,7 @@
 
     function render(){
       const {y,m} = view;
-      bandMonthEl.textContent = `${m}月`;
+      bandMonthEl.textContent = `${y}年${m}月`;
 
       const settings = (DATA.settings && typeof DATA.settings === "object") ? DATA.settings : {};
       const phone = settings.phone || "070-4077-7732";
@@ -667,6 +719,11 @@
           o.textContent = "休";
           cell.appendChild(o);
         }else{
+          const openMark = document.createElement("div");
+          openMark.className = "openMark";
+          openMark.textContent = "営業";
+          cell.appendChild(openMark);
+
           // タグ（手動） or 自動スタンプ日
           const manualTag = getManualTagForDate(ov, dateStr); // 例："スタンプ\n2倍"
           const shouldAuto = isAutoStampDay(d);
