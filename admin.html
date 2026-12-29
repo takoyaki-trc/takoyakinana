@@ -422,6 +422,18 @@
     <div class="hint">保存した営業時間・ラストオーダー・電話番号は、営業カレンダーの下部に表示されます。</div>
   </section>
 
+  <section class="panel" aria-label="カレンダー画像">
+    <div class="title" style="font-size:15px;">カレンダー画像</div>
+    <div class="hint" style="margin-top:6px;">期間限定メニューなどの画像を選ぶと、営業カレンダーの下部画像を差し替えられます。</div>
+    <input id="promoImageInput" type="file" accept="image/*" style="margin-top:10px;max-width:100%;">
+    <img id="promoImagePreview" alt="選択中のカレンダー画像" style="display:none;width:100%;max-height:220px;object-fit:contain;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fafafa;">
+    <div class="row" style="margin-top:10px;">
+      <button id="savePromoBtn" type="button" class="good">画像を保存</button>
+      <button id="resetPromoBtn" type="button">初期画像に戻す</button>
+    </div>
+    <div class="hint">※この端末のブラウザに保存されます。画像は1枚ずつ差し替えできます。</div>
+  </section>
+
   <section class="panel">
     <div class="ym">
       <div class="row">
@@ -496,6 +508,9 @@
   const hoursInput = $("#hoursInput");
   const lastOrderInput = $("#lastOrderInput");
   const phoneInput = $("#phoneInput");
+  const promoImageInput = $("#promoImageInput");
+  const promoImagePreview = $("#promoImagePreview");
+  let pendingPromoImage = "";
 
   const memoDlg = $("#memoDlg");
   const memoDlgTitle = $("#memoDlgTitle");
@@ -535,15 +550,52 @@
     if(s.hours) hoursInput.value = s.hours;
     if(s.lastOrder) lastOrderInput.value = s.lastOrder;
     if(s.phone) phoneInput.value = s.phone;
+    if(s.promoImage){
+      pendingPromoImage = s.promoImage;
+      promoImagePreview.src = s.promoImage;
+      promoImagePreview.style.display = "block";
+    }
   }
   function saveBasicSettings(){
+    const prev = (OV._settings && typeof OV._settings === "object") ? OV._settings : {};
     OV._settings = {
+      ...prev,
       hours: hoursInput.value.trim() || "11:00〜19:30",
       lastOrder: lastOrderInput.value.trim() || "19:00",
-      phone: phoneInput.value.trim() || "070-4077-7732"
+      phone: phoneInput.value.trim() || "070-4077-7732",
+      promoImage: pendingPromoImage || prev.promoImage || ""
     };
     saveOV();
     toast("店舗基本情報を保存しました");
+  }
+
+  promoImageInput.addEventListener("change", () => {
+    const file = promoImageInput.files && promoImageInput.files[0];
+    if(!file) return;
+    if(!file.type.startsWith("image/")) return toast("画像ファイルを選択してください");
+    const reader = new FileReader();
+    reader.onload = () => {
+      pendingPromoImage = String(reader.result || "");
+      promoImagePreview.src = pendingPromoImage;
+      promoImagePreview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function savePromoImage(){
+    OV._settings = { ...(OV._settings || {}), promoImage: pendingPromoImage };
+    saveOV();
+    toast("カレンダー画像を保存しました");
+  }
+
+  function resetPromoImage(){
+    pendingPromoImage = "";
+    promoImageInput.value = "";
+    promoImagePreview.removeAttribute("src");
+    promoImagePreview.style.display = "none";
+    OV._settings = { ...(OV._settings || {}), promoImage: "" };
+    saveOV();
+    toast("初期画像に戻しました");
   }
 
   function pad2(n){ return String(n).padStart(2,"0"); }
@@ -799,6 +851,8 @@
   });
 
   $("#saveBasicBtn").addEventListener("click", saveBasicSettings);
+  $("#savePromoBtn").addEventListener("click", savePromoImage);
+  $("#resetPromoBtn").addEventListener("click", resetPromoImage);
   loadBasicSettings();
 
   $("#clearBtn").addEventListener("click", () => {
