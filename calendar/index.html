@@ -453,7 +453,7 @@
     .wrap{max-width:720px;padding:18px 14px 28px;}
     .sheet{background:#fbf7ec;border:2px solid #4c463b;border-radius:0;box-shadow:0 5px 16px rgba(0,0,0,.18);}
     .promo{order:0;padding:0;background:#111;position:relative;}
-    .promo img{width:100%;height:175px;max-width:none;object-fit:cover;object-position:center;}
+    .promo img{width:100%;height:240px;max-width:none;object-fit:cover;object-position:center;}
     .promoOverlay{position:absolute;left:14px;bottom:12px;color:#fff;text-shadow:0 2px 3px #000;line-height:1.15;max-width:75%;}
     .promoNotice{font-size:14px;font-weight:700;}
     .promoName{font-size:23px;font-weight:1000;margin-top:4px;}
@@ -463,7 +463,7 @@
     .band-title{margin-top:8px;font-size:20px;color:#9e3d35;letter-spacing:.08em;}
     .dow{border-top:2px solid #4c463b;border-bottom:1px solid #4c463b;background:#f2ecdd;}
     .dow>div{padding:8px 0;font-size:15px;border-right:1px solid #8b8170;}
-    .grid{grid-auto-rows:64px;background:#fbf7ec;border-bottom:2px solid #4c463b;}
+    .grid{grid-auto-rows:56px;background:#fbf7ec;border-bottom:2px solid #4c463b;}
     .cell{background:#fbf7ec;border-right:1px solid #8b8170;border-bottom:1px solid #8b8170;padding:6px;}
     .cell.isOff{background:#f6d9d4;}
     .day{left:8px;top:8px;font-family:Georgia,"Times New Roman",serif;font-size:26px;color:#222;text-shadow:none;}
@@ -471,16 +471,17 @@
     .offMark{right:8px;bottom:7px;font-size:28px;color:#ad3b35;}
     .openMark{position:absolute;left:8px;bottom:8px;font-size:13px;color:#766d60;font-weight:800;}
     .stampBadge{right:5px;bottom:5px;transform:rotate(-5deg);}
-    .contactInfo{background:#fbf7ec;border-top:2px solid #4c463b;border-bottom:2px solid #4c463b;padding:10px 8px 12px;color:#2b2823;}
-    .contactInfo .hours{font-size:20px;letter-spacing:.03em;}
-    .contactInfo .detail{font-size:14px;color:#5d554b;}
-    .contactInfo .phone{font-size:19px;color:#9e3d35;margin-top:8px;}
+    .contactInfo{background:#fbf7ec;border-top:2px solid #4c463b;border-bottom:2px solid #4c463b;padding:8px 8px 10px;color:#2b2823;}
+    .contactInfo .hours{font-size:19px;letter-spacing:.01em;white-space:nowrap;}
+    .contactInfo .lastOrderLabel{font-size:13px;margin-left:12px;color:#5d554b;}
+    .contactInfo .detail{display:none;}
+    .contactInfo .phone{font-size:22px;font-weight:1000;color:#9e3d35;margin-top:3px;}
     .contactInfo .phone a{color:#9e3d35;}
     .footerNote{background:#2d2a25;color:#fff3da;text-align:center;padding:9px 8px;font-size:11px;line-height:1.5;}
     .bars{margin-top:12px;}
     @media(max-width:520px){
       .wrap{padding:10px 8px 22px;}
-      .promo img{height:140px;}
+      .promo img{height:240px;}
       .promoOverlay{left:10px;bottom:8px;}
       .promoNotice{font-size:11px;}
       .promoName{font-size:18px;}
@@ -488,13 +489,13 @@
       .band{padding:10px 8px 8px;}
       .band-month{font-size:27px;}
       .band-title{font-size:15px;margin-top:4px;}
-      .grid{grid-auto-rows:58px;}
+      .grid{grid-auto-rows:50px;}
       .day{font-size:21px;left:5px;top:5px;}
       .openMark{left:6px;bottom:6px;font-size:11px;}
       .offMark{right:6px;bottom:5px;font-size:25px;}
-      .contactInfo .hours{font-size:17px;}
-      .contactInfo .detail{font-size:11px;}
-      .contactInfo .phone{font-size:15px;margin-top:3px;}
+      .contactInfo .hours{font-size:15px;}
+      .contactInfo .lastOrderLabel{font-size:11px;margin-left:7px;}
+      .contactInfo .phone{font-size:20px;margin-top:2px;}
     }
     @media print{
       .promo{padding:0 !important;}
@@ -532,8 +533,7 @@
       <div class="grid" id="calGrid"></div>
 
       <div class="contactInfo" aria-label="営業時間と電話予約">
-        <div class="hours">営業時間　<span id="contactHours">11:00〜19:30</span></div>
-        <div class="detail">ラストオーダー <b id="contactLastOrder">19:00</b> ／ 水・木曜定休</div>
+        <div class="hours">営業時間　<span id="contactHours">11:00〜19:30</span><span class="lastOrderLabel">ラストオーダー <b id="contactLastOrder">19:00</b></span></div>
         <div class="phone">電話予約は <a id="contactPhone" href="tel:07040777732">070-4077-7732</a></div>
       </div>
       <div class="footerNote">※営業予定は変更になる場合があります。<br>最新情報はXをご確認ください。</div>
