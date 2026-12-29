@@ -452,39 +452,49 @@
     }
     .wrap{max-width:720px;padding:18px 14px 28px;}
     .sheet{background:#fbf7ec;border:2px solid #4c463b;border-radius:0;box-shadow:0 5px 16px rgba(0,0,0,.18);}
-    .promo{order:0;padding:0;background:#111;}
-    .promo img{width:100%;height:210px;max-width:none;object-fit:cover;object-position:center;}
-    .band{display:block;padding:20px 12px 16px;background:#fbf7ec;color:#222;text-align:center;border-bottom:1px solid #c8bda6;}
+    .promo{order:0;padding:0;background:#111;position:relative;}
+    .promo img{width:100%;height:175px;max-width:none;object-fit:cover;object-position:center;}
+    .promoOverlay{position:absolute;left:14px;bottom:12px;color:#fff;text-shadow:0 2px 3px #000;line-height:1.15;max-width:75%;}
+    .promoNotice{font-size:14px;font-weight:700;}
+    .promoName{font-size:23px;font-weight:1000;margin-top:4px;}
+    .promoPrice{display:inline-block;background:#b52f2f;color:#fff;font-size:20px;font-weight:1000;padding:3px 9px;margin-top:6px;border-radius:3px;}
+    .band{display:block;padding:12px 12px 10px;background:#fbf7ec;color:#222;text-align:center;border-bottom:1px solid #c8bda6;}
     .band-month{font-family:Georgia,"Times New Roman",serif;font-size:35px;color:#222;text-shadow:none;letter-spacing:.05em;}
     .band-title{margin-top:8px;font-size:20px;color:#9e3d35;letter-spacing:.08em;}
     .dow{border-top:2px solid #4c463b;border-bottom:1px solid #4c463b;background:#f2ecdd;}
     .dow>div{padding:8px 0;font-size:15px;border-right:1px solid #8b8170;}
-    .grid{grid-auto-rows:82px;background:#fbf7ec;border-bottom:2px solid #4c463b;}
+    .grid{grid-auto-rows:64px;background:#fbf7ec;border-bottom:2px solid #4c463b;}
     .cell{background:#fbf7ec;border-right:1px solid #8b8170;border-bottom:1px solid #8b8170;padding:6px;}
     .cell.isOff{background:#f6d9d4;}
     .day{left:8px;top:8px;font-family:Georgia,"Times New Roman",serif;font-size:26px;color:#222;text-shadow:none;}
     .cell.sun .day{color:#ad3b35}.cell.sat .day{color:#315b8d}
-    .offMark{right:8px;bottom:8px;font-size:18px;color:#ad3b35;}
+    .offMark{right:8px;bottom:7px;font-size:28px;color:#ad3b35;}
     .openMark{position:absolute;left:8px;bottom:8px;font-size:13px;color:#766d60;font-weight:800;}
     .stampBadge{right:5px;bottom:5px;transform:rotate(-5deg);}
-    .contactInfo{background:#fbf7ec;border-top:2px solid #4c463b;border-bottom:2px solid #4c463b;padding:18px 10px 20px;color:#2b2823;}
-    .contactInfo .hours{font-size:22px;letter-spacing:.03em;}
+    .contactInfo{background:#fbf7ec;border-top:2px solid #4c463b;border-bottom:2px solid #4c463b;padding:10px 8px 12px;color:#2b2823;}
+    .contactInfo .hours{font-size:20px;letter-spacing:.03em;}
     .contactInfo .detail{font-size:14px;color:#5d554b;}
     .contactInfo .phone{font-size:19px;color:#9e3d35;margin-top:8px;}
     .contactInfo .phone a{color:#9e3d35;}
-    .footerNote{background:#2d2a25;color:#fff3da;text-align:center;padding:14px 10px;font-size:12px;line-height:1.8;}
+    .footerNote{background:#2d2a25;color:#fff3da;text-align:center;padding:9px 8px;font-size:11px;line-height:1.5;}
     .bars{margin-top:12px;}
     @media(max-width:520px){
       .wrap{padding:10px 8px 22px;}
-      .promo img{height:210px;}
-      .band{padding:16px 8px 13px;}
-      .band-month{font-size:31px;}
-      .band-title{font-size:17px;}
-      .grid{grid-auto-rows:78px;}
-      .day{font-size:23px;}
+      .promo img{height:140px;}
+      .promoOverlay{left:10px;bottom:8px;}
+      .promoNotice{font-size:11px;}
+      .promoName{font-size:18px;}
+      .promoPrice{font-size:16px;padding:2px 7px;margin-top:3px;}
+      .band{padding:10px 8px 8px;}
+      .band-month{font-size:27px;}
+      .band-title{font-size:15px;margin-top:4px;}
+      .grid{grid-auto-rows:58px;}
+      .day{font-size:21px;left:5px;top:5px;}
       .openMark{left:6px;bottom:6px;font-size:11px;}
-      .offMark{right:6px;bottom:6px;font-size:16px;}
-      .contactInfo .hours{font-size:20px;}
+      .offMark{right:6px;bottom:5px;font-size:25px;}
+      .contactInfo .hours{font-size:17px;}
+      .contactInfo .detail{font-size:11px;}
+      .contactInfo .phone{font-size:15px;margin-top:3px;}
     }
     @media print{
       .promo{padding:0 !important;}
@@ -503,6 +513,11 @@
     <section class="sheet" aria-label="営業日カレンダー">
       <div class="promo">
         <img id="promoImage" src="https://ul.h3z.jp/AMdusfdD.jpg" alt="期間限定メニュー" loading="eager" decoding="async">
+        <div class="promoOverlay" id="promoOverlay" hidden>
+          <div class="promoNotice" id="promoNotice"></div>
+          <div class="promoName" id="promoName"></div>
+          <div class="promoPrice" id="promoPrice"></div>
+        </div>
       </div>
 
       <div class="band">
@@ -546,6 +561,10 @@
     const contactLastOrderEl = $("#contactLastOrder");
     const contactPhoneEl = $("#contactPhone");
     const promoImageEl = $("#promoImage");
+    const promoOverlayEl = $("#promoOverlay");
+    const promoNoticeEl = $("#promoNotice");
+    const promoNameEl = $("#promoName");
+    const promoPriceEl = $("#promoPrice");
 
     const prevBtn = $("#prevBtn");
     const nextBtn = $("#nextBtn");
@@ -669,6 +688,10 @@
       contactPhoneEl.textContent = phone;
       contactPhoneEl.href = `tel:${phone.replace(/[^0-9]/g, "")}`;
       promoImageEl.src = settings.promoImage || "https://ul.h3z.jp/AMdusfdD.jpg";
+      promoNoticeEl.textContent = settings.promoNotice || "";
+      promoNameEl.textContent = settings.promoName || "";
+      promoPriceEl.textContent = settings.promoPrice || "";
+      promoOverlayEl.hidden = !(settings.promoNotice || settings.promoName || settings.promoPrice);
 
       const ov = getMonthOverride(y,m);
 
