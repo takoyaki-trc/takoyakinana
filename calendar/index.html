@@ -462,9 +462,9 @@
       <div class="grid" id="calGrid"></div>
 
       <div class="contactInfo" aria-label="営業時間と電話予約">
-        <div class="hours">営業時間　11:00〜19:30</div>
-        <div class="detail">ラストオーダー <b>19:00</b> ／ 水・木曜定休</div>
-        <div class="phone">電話予約は <a href="tel:07040777732">070-4077-7732</a></div>
+        <div class="hours">営業時間　<span id="contactHours">11:00〜19:30</span></div>
+        <div class="detail">ラストオーダー <b id="contactLastOrder">19:00</b> ／ 水・木曜定休</div>
+        <div class="phone">電話予約は <a id="contactPhone" href="tel:07040777732">070-4077-7732</a></div>
       </div>
 
       <div class="promo">
@@ -490,6 +490,9 @@
     const $ = (s, el=document) => el.querySelector(s);
     const gridEl = $("#calGrid");
     const bandMonthEl = $("#bandMonth");
+    const contactHoursEl = $("#contactHours");
+    const contactLastOrderEl = $("#contactLastOrder");
+    const contactPhoneEl = $("#contactPhone");
 
     const prevBtn = $("#prevBtn");
     const nextBtn = $("#nextBtn");
@@ -529,7 +532,7 @@
 
         // 管理画面は { "YYYY-MM": {off,open,tags,memo} ... } 形式
         // 表示ページは { overrides: {...} } に合わせて内部統一
-        return { overrides: obj };
+        return { overrides: obj, settings: obj._settings || {} };
       }catch(e){
         return null;
       }
@@ -605,6 +608,13 @@
     function render(){
       const {y,m} = view;
       bandMonthEl.textContent = `${m}月`;
+
+      const settings = (DATA.settings && typeof DATA.settings === "object") ? DATA.settings : {};
+      const phone = settings.phone || "070-4077-7732";
+      contactHoursEl.textContent = settings.hours || "11:00〜19:30";
+      contactLastOrderEl.textContent = settings.lastOrder || "19:00";
+      contactPhoneEl.textContent = phone;
+      contactPhoneEl.href = `tel:${phone.replace(/[^0-9]/g, "")}`;
 
       const ov = getMonthOverride(y,m);
 
