@@ -454,7 +454,7 @@
     .sheet{background:#fbf7ec;border:2px solid #4c463b;border-radius:0;box-shadow:0 5px 16px rgba(0,0,0,.18);}
     .promo{order:0;padding:0;background:#111;position:relative;}
     .promo img{width:100%;height:240px;max-width:none;object-fit:cover;object-position:center;}
-    .promoOverlay{position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 2px 3px #000,2px 0 0 #000,-2px 0 0 #000;line-height:1.12;max-width:86%;background:rgba(0,0,0,.42);padding:9px 12px 10px;border-radius:6px;}
+    .promoOverlay{position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 2px 3px #000,2px 0 0 #000,-2px 0 0 #000;line-height:1.12;max-width:86%;background:rgba(0,0,0,.34);padding:9px 12px 10px;border-radius:6px;}
     .promoNotice{font-size:17px;font-weight:1000;}
     .promoName{font-size:29px;font-weight:1000;margin-top:5px;}
     .promoPrice{display:inline-block;background:#b52f2f;color:#fff;font-size:25px;font-weight:1000;padding:4px 12px;margin-top:7px;border-radius:4px;text-shadow:0 2px 2px rgba(0,0,0,.55);}
@@ -468,7 +468,8 @@
     .cell.isOff{background:#f6d9d4;}
     .day{left:8px;top:8px;font-family:Georgia,"Times New Roman",serif;font-size:26px;color:#222;text-shadow:none;}
     .cell.sun .day{color:#ad3b35}.cell.sat .day{color:#315b8d}
-    .offMark{right:8px;bottom:7px;font-size:28px;color:#ad3b35;}
+    .offMark{left:50%;right:auto;bottom:4px;transform:translateX(-50%);font-size:28px;color:#ad3b35;}
+    .openMark{font-size:14px;}
     .openMark{position:absolute;left:8px;bottom:8px;font-size:13px;color:#766d60;font-weight:800;}
     .stampBadge{right:5px;bottom:5px;transform:rotate(-5deg);}
     .contactInfo{background:#fbf7ec;border-top:2px solid #4c463b;border-bottom:2px solid #4c463b;padding:8px 8px 10px;color:#2b2823;}
@@ -482,7 +483,7 @@
     @media(max-width:520px){
       .wrap{padding:10px 8px 22px;}
       .promo img{height:240px;}
-      .promoOverlay{left:8px;bottom:8px;max-width:90%;padding:7px 9px 8px;}
+      .promoOverlay{left:8px;bottom:8px;max-width:90%;padding:7px 9px 8px;background:rgba(0,0,0,.32);}
       .promoNotice{font-size:14px;}
       .promoName{font-size:22px;}
       .promoPrice{font-size:20px;padding:3px 9px;margin-top:5px;}
@@ -491,8 +492,8 @@
       .band-title{font-size:15px;margin-top:4px;}
       .grid{grid-auto-rows:50px;}
       .day{font-size:21px;left:5px;top:5px;}
-      .openMark{left:6px;bottom:6px;font-size:11px;}
-      .offMark{right:6px;bottom:5px;font-size:25px;}
+      .openMark{left:6px;bottom:6px;font-size:12px;}
+      .offMark{left:50%;right:auto;bottom:3px;font-size:25px;}
       .contactInfo .hours{font-size:15px;}
       .contactInfo .lastOrderLabel{font-size:11px;margin-left:7px;}
       .contactInfo .phone{font-size:20px;margin-top:2px;}
