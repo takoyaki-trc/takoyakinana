@@ -468,7 +468,7 @@
       </div>
 
       <div class="promo">
-        <img src="https://ul.h3z.jp/AMdusfdD.jpg" alt="菜々カレンダー下部画像" loading="eager" decoding="async">
+        <img id="promoImage" src="https://ul.h3z.jp/AMdusfdD.jpg" alt="菜々カレンダー下部画像" loading="eager" decoding="async">
       </div>
     </section>
 
@@ -493,6 +493,7 @@
     const contactHoursEl = $("#contactHours");
     const contactLastOrderEl = $("#contactLastOrder");
     const contactPhoneEl = $("#contactPhone");
+    const promoImageEl = $("#promoImage");
 
     const prevBtn = $("#prevBtn");
     const nextBtn = $("#nextBtn");
@@ -532,7 +533,7 @@
 
         // 管理画面は { "YYYY-MM": {off,open,tags,memo} ... } 形式
         // 表示ページは { overrides: {...} } に合わせて内部統一
-        return { overrides: obj, settings: obj._settings || {} };
+      return { overrides: obj, settings: obj._settings || {} };
       }catch(e){
         return null;
       }
@@ -615,6 +616,7 @@
       contactLastOrderEl.textContent = settings.lastOrder || "19:00";
       contactPhoneEl.textContent = phone;
       contactPhoneEl.href = `tel:${phone.replace(/[^0-9]/g, "")}`;
+      promoImageEl.src = settings.promoImage || "https://ul.h3z.jp/AMdusfdD.jpg";
 
       const ov = getMonthOverride(y,m);
 
