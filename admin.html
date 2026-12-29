@@ -432,6 +432,18 @@
       <button id="resetPromoBtn" type="button">初期画像に戻す</button>
     </div>
     <div class="hint">※この端末のブラウザに保存されます。画像は1枚ずつ差し替えできます。</div>
+    <div class="row" style="margin-top:10px;">
+      <label style="flex:1;min-width:180px;font-size:12px;font-weight:1000;">案内文
+        <input id="promoNoticeInput" type="text" placeholder="期間限定メニュー" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin-top:4px;">
+      </label>
+      <label style="flex:2;min-width:220px;font-size:12px;font-weight:1000;">メニュー名
+        <input id="promoNameInput" type="text" placeholder="関西7種の地ソース食べ比べ" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin-top:4px;">
+      </label>
+      <label style="flex:1;min-width:120px;font-size:12px;font-weight:1000;">金額
+        <input id="promoPriceInput" type="text" placeholder="1,500円" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin-top:4px;">
+      </label>
+    </div>
+    <button id="savePromoTextBtn" type="button" class="good" style="margin-top:10px;">メニュー情報を保存</button>
   </section>
 
   <section class="panel">
@@ -510,6 +522,9 @@
   const phoneInput = $("#phoneInput");
   const promoImageInput = $("#promoImageInput");
   const promoImagePreview = $("#promoImagePreview");
+  const promoNoticeInput = $("#promoNoticeInput");
+  const promoNameInput = $("#promoNameInput");
+  const promoPriceInput = $("#promoPriceInput");
   let pendingPromoImage = "";
 
   const memoDlg = $("#memoDlg");
@@ -555,6 +570,9 @@
       promoImagePreview.src = s.promoImage;
       promoImagePreview.style.display = "block";
     }
+    promoNoticeInput.value = s.promoNotice || "";
+    promoNameInput.value = s.promoName || "";
+    promoPriceInput.value = s.promoPrice || "";
   }
   function saveBasicSettings(){
     const prev = (OV._settings && typeof OV._settings === "object") ? OV._settings : {};
@@ -596,6 +614,17 @@
     OV._settings = { ...(OV._settings || {}), promoImage: "" };
     saveOV();
     toast("初期画像に戻しました");
+  }
+
+  function savePromoText(){
+    OV._settings = {
+      ...(OV._settings || {}),
+      promoNotice: promoNoticeInput.value.trim(),
+      promoName: promoNameInput.value.trim(),
+      promoPrice: promoPriceInput.value.trim()
+    };
+    saveOV();
+    toast("メニュー情報を保存しました");
   }
 
   function pad2(n){ return String(n).padStart(2,"0"); }
@@ -852,6 +881,7 @@
 
   $("#saveBasicBtn").addEventListener("click", saveBasicSettings);
   $("#savePromoBtn").addEventListener("click", savePromoImage);
+  $("#savePromoTextBtn").addEventListener("click", savePromoText);
   $("#resetPromoBtn").addEventListener("click", resetPromoImage);
   loadBasicSettings();
 
