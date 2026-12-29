@@ -262,6 +262,22 @@
       object-fit: contain;
     }
 
+    /* 営業時間・電話予約 */
+    .contactInfo{
+      background:#fff;
+      border-top:2px solid var(--grid);
+      border-bottom:2px solid var(--grid);
+      padding:14px 10px 16px;
+      text-align:center;
+      line-height:1.7;
+      font-weight:900;
+    }
+    .contactInfo .hours{font-size:20px;}
+    .contactInfo .detail{font-size:13px;}
+    .contactInfo .detail b{color:var(--off);}
+    .contactInfo .phone{display:block;margin-top:5px;font-size:17px;}
+    .contactInfo .phone a{color:var(--off);text-decoration:none;}
+
     /* 操作ボタン */
     .bars{
       margin-top: 10px;
@@ -412,6 +428,10 @@
       .stampBadge .bottom{ font-size: 3.2mm !important; }
 
       .promo{ padding: 3mm 0 0 !important; }
+      .contactInfo{ padding: 2.5mm 2mm 3mm !important; border-top: 0.7mm solid #555 !important; border-bottom: 0.7mm solid #555 !important; }
+      .contactInfo .hours{ font-size: 5mm !important; }
+      .contactInfo .detail{ font-size: 3.2mm !important; }
+      .contactInfo .phone{ font-size: 4mm !important; margin-top: 1mm !important; }
       .promo img{
         width: 100% !important;
         max-width: 100% !important;
@@ -440,6 +460,12 @@
       </div>
 
       <div class="grid" id="calGrid"></div>
+
+      <div class="contactInfo" aria-label="営業時間と電話予約">
+        <div class="hours">営業時間　11:00〜19:30</div>
+        <div class="detail">ラストオーダー <b>19:00</b> ／ 水・木曜定休</div>
+        <div class="phone">電話予約は <a href="tel:07040777732">070-4077-7732</a></div>
+      </div>
 
       <div class="promo">
         <img src="https://ul.h3z.jp/AMdusfdD.jpg" alt="菜々カレンダー下部画像" loading="eager" decoding="async">
