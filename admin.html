@@ -405,6 +405,23 @@
     ✅ メモ：表示ページに短文表示（改行OK）
   </div>
 
+  <section class="panel" aria-label="店舗基本情報">
+    <div class="title" style="font-size:15px;">店舗基本情報</div>
+    <div class="row" style="margin-top:10px;">
+      <label style="flex:1;min-width:140px;font-size:12px;font-weight:1000;">営業時間
+        <input id="hoursInput" type="text" value="11:00〜19:30" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin-top:4px;">
+      </label>
+      <label style="flex:1;min-width:140px;font-size:12px;font-weight:1000;">ラストオーダー
+        <input id="lastOrderInput" type="text" value="19:00" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin-top:4px;">
+      </label>
+      <label style="flex:1;min-width:180px;font-size:12px;font-weight:1000;">電話予約番号
+        <input id="phoneInput" type="tel" value="070-4077-7732" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;margin-top:4px;">
+      </label>
+    </div>
+    <button id="saveBasicBtn" type="button" class="good" style="margin-top:10px;">基本情報を保存</button>
+    <div class="hint">保存した営業時間・ラストオーダー・電話番号は、営業カレンダーの下部に表示されます。</div>
+  </section>
+
   <section class="panel">
     <div class="ym">
       <div class="row">
@@ -476,6 +493,9 @@
   const ymTitleEl = $("#ymTitle");
   const outEl = $("#out");
   const toastEl = $("#toast");
+  const hoursInput = $("#hoursInput");
+  const lastOrderInput = $("#lastOrderInput");
+  const phoneInput = $("#phoneInput");
 
   const memoDlg = $("#memoDlg");
   const memoDlgTitle = $("#memoDlgTitle");
@@ -509,6 +529,22 @@
     }catch(e){ return {}; }
   }
   function saveOV(){ localStorage.setItem(STORE_KEY, JSON.stringify(OV)); }
+
+  function loadBasicSettings(){
+    const s = (OV && OV._settings && typeof OV._settings === "object") ? OV._settings : {};
+    if(s.hours) hoursInput.value = s.hours;
+    if(s.lastOrder) lastOrderInput.value = s.lastOrder;
+    if(s.phone) phoneInput.value = s.phone;
+  }
+  function saveBasicSettings(){
+    OV._settings = {
+      hours: hoursInput.value.trim() || "11:00〜19:30",
+      lastOrder: lastOrderInput.value.trim() || "19:00",
+      phone: phoneInput.value.trim() || "070-4077-7732"
+    };
+    saveOV();
+    toast("店舗基本情報を保存しました");
+  }
 
   function pad2(n){ return String(n).padStart(2,"0"); }
   function ymKey(y,m){ return `${y}-${pad2(m)}`; }
@@ -722,7 +758,7 @@
   }
 
   function exportJSON(){
-    const out = { overrides: {} };
+    const out = { overrides: {}, settings: OV._settings || {} };
     const keys = Object.keys(OV).sort();
     for(const key of keys){
       const mo = OV[key];
@@ -761,6 +797,9 @@
       toast("手動でコピーしてください");
     }
   });
+
+  $("#saveBasicBtn").addEventListener("click", saveBasicSettings);
+  loadBasicSettings();
 
   $("#clearBtn").addEventListener("click", () => {
     localStorage.removeItem(STORE_KEY);
