@@ -454,10 +454,10 @@
     .sheet{background:#fbf7ec;border:2px solid #4c463b;border-radius:0;box-shadow:0 5px 16px rgba(0,0,0,.18);}
     .promo{order:0;padding:0;background:#111;position:relative;}
     .promo img{width:100%;height:240px;max-width:none;object-fit:cover;object-position:center;}
-    .promoOverlay{position:absolute;left:14px;bottom:12px;color:#fff;text-shadow:0 2px 3px #000;line-height:1.15;max-width:75%;}
-    .promoNotice{font-size:14px;font-weight:700;}
-    .promoName{font-size:23px;font-weight:1000;margin-top:4px;}
-    .promoPrice{display:inline-block;background:#b52f2f;color:#fff;font-size:20px;font-weight:1000;padding:3px 9px;margin-top:6px;border-radius:3px;}
+    .promoOverlay{position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 2px 3px #000,2px 0 0 #000,-2px 0 0 #000;line-height:1.12;max-width:86%;background:rgba(0,0,0,.42);padding:9px 12px 10px;border-radius:6px;}
+    .promoNotice{font-size:17px;font-weight:1000;}
+    .promoName{font-size:29px;font-weight:1000;margin-top:5px;}
+    .promoPrice{display:inline-block;background:#b52f2f;color:#fff;font-size:25px;font-weight:1000;padding:4px 12px;margin-top:7px;border-radius:4px;text-shadow:0 2px 2px rgba(0,0,0,.55);}
     .band{display:block;padding:12px 12px 10px;background:#fbf7ec;color:#222;text-align:center;border-bottom:1px solid #c8bda6;}
     .band-month{font-family:Georgia,"Times New Roman",serif;font-size:35px;color:#222;text-shadow:none;letter-spacing:.05em;}
     .band-title{margin-top:8px;font-size:20px;color:#9e3d35;letter-spacing:.08em;}
@@ -482,10 +482,10 @@
     @media(max-width:520px){
       .wrap{padding:10px 8px 22px;}
       .promo img{height:240px;}
-      .promoOverlay{left:10px;bottom:8px;}
-      .promoNotice{font-size:11px;}
-      .promoName{font-size:18px;}
-      .promoPrice{font-size:16px;padding:2px 7px;margin-top:3px;}
+      .promoOverlay{left:8px;bottom:8px;max-width:90%;padding:7px 9px 8px;}
+      .promoNotice{font-size:14px;}
+      .promoName{font-size:22px;}
+      .promoPrice{font-size:20px;padding:3px 9px;margin-top:5px;}
       .band{padding:10px 8px 8px;}
       .band-month{font-size:27px;}
       .band-title{font-size:15px;margin-top:4px;}
@@ -690,7 +690,11 @@
       promoImageEl.src = settings.promoImage || "https://ul.h3z.jp/AMdusfdD.jpg";
       promoNoticeEl.textContent = settings.promoNotice || "";
       promoNameEl.textContent = settings.promoName || "";
-      promoPriceEl.textContent = settings.promoPrice || "";
+      const rawPrice = String(settings.promoPrice || "").trim();
+      const numericPrice = rawPrice.replace(/[,円\s]/g, "");
+      promoPriceEl.textContent = /^\d+$/.test(numericPrice)
+        ? `${Number(numericPrice).toLocaleString("ja-JP")}円`
+        : rawPrice;
       promoOverlayEl.hidden = !(settings.promoNotice || settings.promoName || settings.promoPrice);
 
       const ov = getMonthOverride(y,m);
